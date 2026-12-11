@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, MapPin, Factory, Mail, Truck, Clock } from "lucide-react";
+import RfqButton from "@/components/RfqButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bharathydraulics.site"),
@@ -66,7 +67,7 @@ export default function LocationSundargarhPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
 
-      <div className="bg-white min-h-screen pt-32 pb-24">
+      <div className="bg-white min-h-screen pt-28 pb-24">
         {/* Location Hero */}
         <section className="container mx-auto px-6 mb-16 text-center max-w-4xl">
           <div className="inline-flex items-center gap-2 bg-[#FF6A00]/10 text-[#FF6A00] px-4 py-2 rounded-full mb-6 font-bold text-xs uppercase tracking-widest">
@@ -79,12 +80,13 @@ export default function LocationSundargarhPage() {
             From our centrally positioned engineering workshop in Rajgangpur Industrial Estate, Bharat Hydraulics provides rapid on-site emergency van dispatch, custom R1, R2, and multi-spiral hose crimping, and cylinder overhauls across the entire Sundargarh district.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
-            <a 
-              href="mailto:info@bharathydraulics.site?subject=Sundargarh%20Hydraulic%20Dispatch%20Request" 
-              className="inline-flex bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-xl items-center justify-center gap-3 text-base active:scale-95"
+            <RfqButton
+              service="Emergency On-Site Breakdown Dispatch"
+              details="Requesting 24/7 on-site hydraulic van dispatch in Sundargarh district."
+              className="inline-flex bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-xl items-center justify-center gap-3 text-base active:scale-95 cursor-pointer"
             >
               <Mail size={18} /> Request On-Site Van Dispatch
-            </a>
+            </RfqButton>
             <Link 
               href="/services/hydraulic-hose-repair"
               className="inline-flex bg-[#081C3A] hover:bg-[#0A2E6E] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-xl items-center justify-center gap-3 text-base active:scale-95"

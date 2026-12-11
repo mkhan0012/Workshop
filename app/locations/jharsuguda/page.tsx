@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Factory, Mail, CheckCircle2, ChevronRight } from "lucide-react";
+import RfqButton from "@/components/RfqButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bharathydraulics.site"),
@@ -121,12 +122,13 @@ export default function LocationJharsugudaPage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                <a
-                  href="mailto:info@bharathydraulics.site?subject=Jharsuguda%20Hydraulic%20Hose%20Support%20Inquiry"
-                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95"
+                <RfqButton
+                  service="Plant AMC / Consignment Stock & Shutdown Kits"
+                  details="Jharsuguda / Belpahar / Brajrajnagar industrial plant hydraulic support inquiry."
+                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95 cursor-pointer"
                 >
-                  <Mail size={20} /> Email Technical Support
-                </a>
+                  <Mail size={20} /> Request Jharsuguda Quote
+                </RfqButton>
                 <Link
                   href="/services/hydraulic-hose-repair"
                   className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-3 text-base shadow-xl active:scale-95"
@@ -235,12 +237,13 @@ export default function LocationJharsugudaPage() {
               Contact our engineering workshop today for custom crimping, bulk spares supply, or emergency breakdown assistance.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="mailto:info@bharathydraulics.site?subject=Jharsuguda%20Hydraulic%20Hose%20Assembly%20Quote"
-                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95"
+              <RfqButton
+                service="Custom Hose Assembly (R1, R2, 4SP, 4SH, R15)"
+                details="Jharsuguda industrial hose assembly / bulk spares quote request."
+                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
-                <Mail size={18} /> Email Engineering Support
-              </a>
+                <Mail size={18} /> Request Engineering Support
+              </RfqButton>
               <Link
                 href="/locations/rourkela"
                 className="bg-white/10 hover:bg-white/20 text-white px-8 py-3.5 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-2 active:scale-95"

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, MapPin, Factory, Mail, Wrench, CheckCircle2, ChevronRight, Truck, Zap } from "lucide-react";
+import RfqButton from "@/components/RfqButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bharathydraulics.site"),
@@ -144,12 +145,13 @@ export default function LocationRourkelaPage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                <a
-                  href="mailto:info@bharathydraulics.site?subject=Rourkela%20Hydraulic%20Repair%20Inquiry"
-                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95"
+                <RfqButton
+                  service="Emergency On-Site Breakdown Dispatch"
+                  details="Rourkela / Kalunga Industrial Estate hydraulic repair & custom hose inquiry."
+                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95 cursor-pointer"
                 >
-                  <Mail size={20} /> Email Rourkela Team
-                </a>
+                  <Mail size={20} /> Request Rourkela Dispatch
+                </RfqButton>
                 <Link
                   href="/services/hydraulic-hose-repair"
                   className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-3 text-base shadow-xl active:scale-95"
@@ -276,12 +278,13 @@ export default function LocationRourkelaPage() {
               Don’t let machine downtime halt your project. Contact Bharat Hydraulics right now for immediate dispatch or custom hose fabrication.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="mailto:info@bharathydraulics.site?subject=Rourkela%20Hydraulic%20Breakdown%20Quote"
-                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95"
+              <RfqButton
+                service="Emergency On-Site Breakdown Dispatch"
+                details="Rourkela / Kalunga breakdown quote or custom spiral hose request."
+                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
                 <Mail size={18} /> Request Rourkela Quote
-              </a>
+              </RfqButton>
               <Link
                 href="/services/hydraulic-hose-repair"
                 className="bg-white/10 hover:bg-white/20 text-white px-8 py-3.5 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-2 active:scale-95"

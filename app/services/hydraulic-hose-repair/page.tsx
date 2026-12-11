@@ -4,6 +4,7 @@ import Link from "next/link";
 import { 
   Wrench, Mail, MapPin, CheckCircle2, ChevronRight 
 } from "lucide-react";
+import RfqButton from "@/components/RfqButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bharathydraulics.site"),
@@ -147,24 +148,26 @@ export default function HydraulicHoseRepairPage() {
                 <MapPin size={14} /> Workshop in Rajgangpur &bull; 24/7 On-Site Across Sundargarh
               </div>
               <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight">
-                In-Stock <span className="text-[#FF6A00]">R1, R2 &amp; Spiral</span> Hydraulic Hoses &amp; Repair
+                In-Stock <span className="text-[#FF6A00]">R1, R2 &amp; Spiral</span>{" "}
+                Hydraulic Hoses &amp; Repair
               </h1>
               <p className="text-lg md:text-xl text-gray-300 font-light leading-relaxed mb-8">
                 Bharat Hydraulics maintains extensive ready inventory of high-pressure R1 (1SN), R2 (2SN), and 4SP/4SH multi-spiral hoses in every diameter from <strong>1/4&quot; up to 2&quot;</strong>. Get while-you-wait 15-minute custom crimping at our Rajgangpur workshop or 24/7 on-site emergency van repair anywhere in Sundargarh.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                <a
-                  href="mailto:info@bharathydraulics.site?subject=Immediate%20Hydraulic%20Hose%20Fabrication%20Inquiry"
-                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95"
+                <RfqButton
+                  service="Custom Hose Assembly (R1, R2, 4SP, 4SH, R15)"
+                  details="Requesting fast custom hose fabrication / stock availability."
+                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95 cursor-pointer"
                 >
                   <Mail size={20} /> Request Fast Hose Fabrication
-                </a>
+                </RfqButton>
                 <Link
-                  href="/#products"
+                  href="/#hose-builder"
                   className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-3 text-base shadow-xl active:scale-95"
                 >
-                  Browse Products &amp; Fittings
+                  Open Hose Spec Builder
                 </Link>
               </div>
               <p className="text-xs text-gray-400 font-medium">
@@ -228,16 +231,17 @@ export default function HydraulicHoseRepairPage() {
                   </div>
                 </div>
 
-                <a 
-                  href={`mailto:info@bharathydraulics.site?subject=Quote%20Request%20for%20${encodeURIComponent(item.name)}`}
-                  className={`w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 ${
+                <RfqButton
+                  service="Custom Hose Assembly (R1, R2, 4SP, 4SH, R15)"
+                  details={`Inquiry for ${item.name} (${item.standard})`}
+                  className={`w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-center transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     idx === 1 
                       ? "bg-[#FF6A00] hover:bg-[#e65f00] text-white shadow-lg" 
                       : "bg-[#081C3A] hover:bg-[#0A2E6E] text-white"
                   }`}
                 >
                   <Mail size={14} /> Inquire About {item.name.split(" ")[0]} Hose
-                </a>
+                </RfqButton>
               </div>
             ))}
           </div>
@@ -350,12 +354,13 @@ export default function HydraulicHoseRepairPage() {
               Visit our Rajgangpur workshop for 15-minute while-you-wait crimping, or call our mobile emergency van for dispatch anywhere in Sundargarh district.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="mailto:info@bharathydraulics.site?subject=Custom%20Hose%20Fabrication%20Urgent%20Request"
-                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95"
+              <RfqButton
+                service="Custom Hose Assembly (R1, R2, 4SP, 4SH, R15)"
+                details="Urgent custom hydraulic hose fabrication request."
+                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
                 <Mail size={18} /> Request Custom Hose Fabrication
-              </a>
+              </RfqButton>
               <Link
                 href="/about"
                 className="bg-white/10 hover:bg-white/20 text-white px-8 py-3.5 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-2 active:scale-95"

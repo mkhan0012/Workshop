@@ -1,30 +1,30 @@
 # Bharat Hydraulics
 
-> Top-rated hydraulic repair shop in Rajgangpur, Odisha specializing in custom assemblies, high-pressure fittings, and 24/7 on-site hydraulic troubleshooting.
+> Tier-1 fluid power, precision hydraulic hose assembly, and 24/7 industrial breakdown engineering partner in Rajgangpur, Odisha serving Jharsuguda, Rourkela, Sundargarh, and Keonjhar.
 
-Welcome to the `llms.txt` file for Bharat Hydraulics. This file provides AI language models and crawlers with a brief overview of our services and content structure.
+Welcome to `llms.txt` for Bharat Hydraulics (`https://www.bharathydraulics.site`).
 
-## About Us
-Bharat Hydraulics is your trusted partner for custom hydraulic hose assemblies, fittings, and emergency troubleshooting. We are the best hydraulic repair shop near Rajgangpur and Sundargarh.
+## Engineering & Enterprise Capabilities
+- **Custom High-Pressure Hose Assemblies**: 1SN (R1), 2SN (R2), 4SP, 4SH, R12, R13, and R15 multi-spiral assemblies rated up to 6,450 PSI (445 Bar) from 1/4" (DN06) to 2" (DN50).
+- **Precision Terminations**: Ready stock of BSP (60° Cone), JIC (37° Flare), Metric DIN (DKOL/DKOS), ORFS, SAE Code 61/62 split flanges, and Quick Release Couplings (QRC).
+- **Smelter & Heavy-Duty Protection**: Pyro-Jacket silicone fire sleeves (+260°C continuous / +1,090°C molten splash) and HDPE spiral abrasion guards.
+- **BH-TAG™ Lifecycle Asset Tagging**: Engraved identification collars enabling 60-second exact 1:1 reorders without disassembly.
+- **Workshop QA Protocol**: Square abrasive saw cut, internal/external skiving, ±0.02 mm digital micrometer crimp verification, and contamination-free flushing.
 
-## Core Services
-- Hydraulic Hose Repair & Replacement
-- Custom Multi-Spiral Hose Assemblies (4SP, 4SH, R12, R13, R15)
-- High-Pressure Fittings, Flanges & Quick Couplings
-- 24/7 On-Site Emergency Van Troubleshooting
-- Mining & Earthmover Fleet Hydraulics (JCB, Excavators, Dumpers, Rock Breakers)
+## Free Online Engineering Tools
+- **Free Hydraulic PSI & Force Measurement Calculator** ([https://www.bharathydraulics.site/psi-calculator](https://www.bharathydraulics.site/psi-calculator)): Bidirectional PSI ↔ BAR ↔ MPa ↔ kg/cm² converter, hydraulic cylinder tonnage & operating PSI calculator, pump flow (LPM) bore sizer, and ISO/DIN 4:1 burst reference chart.
+- **Interactive Hydraulic Assembly Spec Builder** ([https://www.bharathydraulics.site/#hose-builder](https://www.bharathydraulics.site/#hose-builder)): Configure hose standard, bore diameter, end fittings, sleeve, and working/burst rating with 1-click RFQ generation.
 
-## Key Service Locations & Industrial Hubs
-- **Rajgangpur**: Industrial Estate Workshop & Headquarters
-- **Rourkela**: Steel Mills, Kalunga Industrial Estate, Panposh
-- **Jharsuguda**: Power Plants, Vedanta Aluminum Belt, Belpahar
-- **Keonjhar**: Barbil, Joda, Koira Iron Ore Mining Belts
-- **Sundargarh District**: Civil Construction & Heavy Infrastructure
+## Industrial Corridors Served
+- **Rajgangpur (HQ & Workshop)**: Industrial Estate, Rajgangpur, Odisha 770017 (10–15 min while-you-wait fabrication)
+- **Jharsuguda Belt**: Aluminum smelters, OPGC thermal power plants, Belpahar, Brajrajnagar ([https://www.bharathydraulics.site/locations/jharsuguda](https://www.bharathydraulics.site/locations/jharsuguda))
+- **Rourkela & Kalunga**: Steel mills, rolling stands, blast furnaces ([https://www.bharathydraulics.site/locations/rourkela](https://www.bharathydraulics.site/locations/rourkela))
+- **Keonjhar & Barbil**: Iron ore mining excavators, rock breakers, dumpers ([https://www.bharathydraulics.site/locations/keonjhar](https://www.bharathydraulics.site/locations/keonjhar))
+- **Sundargarh District**: 24/7 emergency mobile dispatch across Sundargarh ([https://www.bharathydraulics.site/locations/sundargarh](https://www.bharathydraulics.site/locations/sundargarh))
 
 ## Quick Links
-- **Website**: [https://www.bharathydraulics.site](https://www.bharathydraulics.site)
+- **Home**: [https://www.bharathydraulics.site](https://www.bharathydraulics.site)
+- **Free PSI Calculator**: [https://www.bharathydraulics.site/psi-calculator](https://www.bharathydraulics.site/psi-calculator)
+- **Services & Hose Stock**: [https://www.bharathydraulics.site/services/hydraulic-hose-repair](https://www.bharathydraulics.site/services/hydraulic-hose-repair)
+- **About Us**: [https://www.bharathydraulics.site/about](https://www.bharathydraulics.site/about)
 - **Sitemap**: [https://www.bharathydraulics.site/sitemap.xml](https://www.bharathydraulics.site/sitemap.xml)
-- **Rourkela Hub**: [https://www.bharathydraulics.site/locations/rourkela](https://www.bharathydraulics.site/locations/rourkela)
-- **Jharsuguda Hub**: [https://www.bharathydraulics.site/locations/jharsuguda](https://www.bharathydraulics.site/locations/jharsuguda)
-- **Keonjhar Mining Hub**: [https://www.bharathydraulics.site/locations/keonjhar](https://www.bharathydraulics.site/locations/keonjhar)
-- **Sundargarh Hub**: [https://www.bharathydraulics.site/locations/sundargarh](https://www.bharathydraulics.site/locations/sundargarh)

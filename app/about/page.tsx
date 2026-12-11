@@ -6,6 +6,7 @@ import {
   CheckCircle2, ChevronRight, Truck, Award, 
   Target, Compass, Users, Sparkles
 } from "lucide-react";
+import RfqButton from "@/components/RfqButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bharathydraulics.site"),
@@ -148,13 +149,13 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200">
+            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-[#061326]">
               <Image 
                 src="/realpic.webp" 
                 alt="Inside the Bharat Hydraulics workshop in Rajgangpur Odisha"
                 fill
                 quality={75}
-                loading="lazy"
+                loading="eager"
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
@@ -162,13 +163,13 @@ export default function AboutPage() {
                 <span className="text-white text-xs font-bold">Rajgangpur Workshop</span>
               </div>
             </div>
-            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200 sm:mt-6">
+            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200 sm:mt-6 bg-[#061326]">
               <Image 
                 src="/warehouse.webp" 
                 alt="Vast inventory of high pressure hydraulic hoses and fittings in Sundargarh"
                 fill
                 quality={75}
-                loading="lazy"
+                loading="eager"
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
@@ -176,13 +177,13 @@ export default function AboutPage() {
                 <span className="text-white text-xs font-bold">Comprehensive Spares Stock</span>
               </div>
             </div>
-            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200 sm:-mt-6">
+            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200 sm:-mt-6 bg-[#061326]">
               <Image 
                 src="/Workingmachine.webp" 
                 alt="Precision hydraulic hose crimping process in action"
                 fill
                 quality={75}
-                loading="lazy"
+                loading="eager"
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
@@ -190,13 +191,13 @@ export default function AboutPage() {
                 <span className="text-white text-xs font-bold">Precision Crimp Technology</span>
               </div>
             </div>
-            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200">
+            <div className="relative h-[180px] sm:h-[280px] rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-[#061326]">
               <Image 
                 src="/realpic2.webp" 
                 alt="Bharat Hydraulics facility and skilled technicians"
                 fill
                 quality={75}
-                loading="lazy"
+                loading="eager"
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
@@ -367,12 +368,13 @@ export default function AboutPage() {
             Whether you are located in Rajgangpur, Kansbahal, Kalunga, Rourkela, or anywhere in Sundargarh district, our technical team is ready to dispatch.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-            <a
-              href="mailto:info@bharathydraulics.site?subject=Sundargarh%20On-Site%20Hydraulic%20Support%20Inquiry"
-              className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95"
+            <RfqButton
+              service="Emergency On-Site Breakdown Dispatch"
+              details="Requesting Sundargarh on-site hydraulic support from Rajgangpur workshop."
+              className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95 cursor-pointer"
             >
-              <Mail size={20} /> Email Our Engineers
-            </a>
+              <Mail size={20} /> Request Engineering Support
+            </RfqButton>
             <Link
               href="/services/hydraulic-hose-repair"
               className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-3 text-base active:scale-95"

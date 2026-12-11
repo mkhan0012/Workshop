@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, Pickaxe, Mail, ChevronRight } from "lucide-react";
+import RfqButton from "@/components/RfqButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bharathydraulics.site"),
@@ -122,12 +123,13 @@ export default function LocationKeonjharPage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                <a
-                  href="mailto:info@bharathydraulics.site?subject=Keonjhar%20Mining%20Hydraulic%20Hose%20Support"
-                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95"
+                <RfqButton
+                  service="Custom Hose Assembly (R1, R2, 4SP, 4SH, R15)"
+                  details="Keonjhar / Barbil / Joda mining equipment hydraulic hose & spares inquiry."
+                  className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_25px_rgba(255,106,0,0.4)] flex items-center justify-center gap-3 text-base active:scale-95 cursor-pointer"
                 >
-                  <Mail size={20} /> Email Mining Support Team
-                </a>
+                  <Mail size={20} /> Request Mining Spares Quote
+                </RfqButton>
                 <Link
                   href="/services/hydraulic-hose-repair"
                   className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-3 text-base shadow-xl active:scale-95"
@@ -236,12 +238,13 @@ export default function LocationKeonjharPage() {
               Call our rapid technical support now to arrange urgent fabrication and courier/van dispatch to your mining lease.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="mailto:info@bharathydraulics.site?subject=Keonjhar%20Mining%20Hose%20Breakdown%20Quote"
-                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95"
+              <RfqButton
+                service="Emergency On-Site Breakdown Dispatch"
+                details="Urgent mining breakdown hose fabrication / dispatch for Keonjhar or Barbil."
+                className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
                 <Mail size={18} /> Request Mining Spares Quote
-              </a>
+              </RfqButton>
               <Link
                 href="/locations/sundargarh"
                 className="bg-white/10 hover:bg-white/20 text-white px-8 py-3.5 rounded-xl font-bold transition-all border border-white/20 flex items-center justify-center gap-2 active:scale-95"

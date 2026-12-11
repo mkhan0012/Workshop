@@ -3,36 +3,39 @@
 
 import { motion, AnimatePresence, Variants, useScroll, useTransform, useInView, animate } from "framer-motion";
 import {
-  Clock, ArrowRight, Factory, Mail, CheckCircle2, FileText,
+  Clock, ArrowRight, Factory, Mail, FileText,
   Pickaxe, Zap, Tractor, HardHat, Plus, Minus,
-  ChevronRight
+  ShieldCheck, Sliders, Radio, ArrowUpRight, Layers, Gauge, CheckCircle2
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState, useEffect, useRef } from "react";
 import Magnetic from "@/components/Magnetic";
 import HorizontalGallery from "@/components/HorizontalGallery";
+import HoseConfigurator from "@/components/HoseConfigurator";
+import EnterpriseAdvantage from "@/components/EnterpriseAdvantage";
+import ProductShowcase from "@/components/ProductShowcase";
 import { openQuoteModal } from "@/components/QuotePopup";
+import { scrollToHashTarget } from "@/components/SmoothScroll";
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" }
-  }
+    transition: { duration: 0.55, ease: "easeOut" },
+  },
 };
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.15 }
-  }
+    transition: { staggerChildren: 0.1 },
+  },
 };
 
 function AnimatedCounter({ from = 0, to }: { from?: number; to: number }) {
-  // Always initialize with 'to' so on initial paint / SSR / slow mobile connections it never flashes 0!
   const [count, setCount] = useState(to);
   const nodeRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(nodeRef, { once: true, amount: 0.1 });
@@ -43,11 +46,11 @@ function AnimatedCounter({ from = 0, to }: { from?: number; to: number }) {
       hasAnimated.current = true;
       setCount(from);
       const controls = animate(from, to, {
-        duration: 1.8,
+        duration: 1.6,
         ease: "easeOut",
         onUpdate(value) {
           setCount(Math.round(value));
-        }
+        },
       });
       return () => controls.stop();
     }
@@ -60,124 +63,151 @@ function AnimatedCounter({ from = 0, to }: { from?: number; to: number }) {
   );
 }
 
+const OEM_BRANDS = [
+  "TATA HITACHI",
+  "KOMATSU",
+  "CATERPILLAR",
+  "JCB",
+  "VOLVO CE",
+  "SANY",
+  "EPIROC",
+  "SANDVIK",
+  "LIEBHERR",
+  "L&T CONSTRUCTION",
+];
+
 export default function Home() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-
   const { scrollY } = useScroll();
-  const heroY = useTransform(scrollY, [0, 800], [0, 150]);
+  const heroY = useTransform(scrollY, [0, 800], [0, 120]);
 
   const faqs = [
     {
-      q: "Where is Bharat Hydraulics physically located?",
-      a: "Our physical workshop and retail facility is located in Industrial Estate, Rajgangpur, Odisha (PIN 770017). This is our central engineering hub where we house heavy-duty hydraulic crimping presses, testing rigs, and massive spares inventory."
+      q: "Can Bharat Hydraulics support large plant procurement, shutdown kits, and GST billing?",
+      a: "Yes. We provide structured HSN-coded GST invoicing, purchase-order fulfillment, pre-staged shutdown hose kits, and BH-TAG™ lifecycle asset tracking for aluminium smelters, captive power plants, steel rolling mills, and mining fleets across Odisha.",
     },
     {
-      q: "Do you provide on-site hydraulic repair services outside Rajgangpur?",
-      a: "Yes! While our physical shop is in Rajgangpur, we provide active 24/7 emergency on-site van dispatch across the entire Sundargarh district — including Kansbahal, Kalunga, Rourkela, Vedvyas, Kutra, Bargaon, and Sundargarh town."
+      q: "Where is Bharat Hydraulics physically located?",
+      a: "Our physical engineering workshop and inventory hub is located in Industrial Estate, Rajgangpur, Odisha (PIN 770017), housing high-tonnage multi-spiral crimping presses, precision skivers, digital micrometers, and 500+ fitting standards.",
+    },
+    {
+      q: "Do you provide on-site hydraulic repair and emergency dispatch across Odisha's industrial belt?",
+      a: "Yes. From our Rajgangpur headquarters, we operate rapid 24/7 emergency dispatch across Sundargarh district (Kansbahal, Kalunga, Vedvyas, Kutra) and direct highway logistics to Rourkela, Jharsuguda, and Keonjhar/Barbil.",
     },
     {
       q: "How fast can you fabricate a custom hydraulic hose assembly?",
-      a: "If you bring your damaged hose or sample to our Rajgangpur workshop, our technicians can measure, cut, skive, and crimp a precision replacement within 10 to 15 minutes while you wait. For on-site emergency calls in Sundargarh, our mobile response van carries mobile crimping tools and ready fittings."
+      a: "Walk-in samples at our Rajgangpur workshop are measured, square-cut, skived, crimped, micrometer-verified, and pneumatically flushed within 10 to 15 minutes. Tagged assemblies (BH-TAG™) can be reordered by code with zero wait.",
     },
     {
-      q: "What types of hoses and pressure ratings do you stock?",
-      a: "We stock 1SN, 2SN, 4SP, 4SH, R12, R13, and R15 multi-spiral wire hoses rated up to 6,000 PSI (420 bar). All raw materials and fittings comply strictly with ISO 18752, DIN EN 856, and SAE 100R standards."
+      q: "What hose standards and pressure ratings do you stock?",
+      a: "We stock 1SN (R1), 2SN (R2), 4SP, 4SH, R12, R13, and R15 multi-spiral wire hoses rated up to 6,000+ PSI (420+ Bar), alongside Pyro-Jacket fire sleeves and HDPE abrasion guards complying with ISO 18752, DIN EN 856, and SAE 100R.",
     },
-    {
-      q: "Do you supply parts for heavy mining and earthmoving machinery?",
-      a: "Absolutely. We specialize in high-impulse hydraulic lines and cylinders for JCB 3DX, Tata Hitachi excavators, Komatsu shovels, CAT earthmovers, hydraulic rock breakers, and mining tipper trucks."
-    }
   ];
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": faqs.map(f => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": {
+      name: f.q,
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": f.a
-      }
-    }))
+        text: f.a,
+      },
+    })),
   };
 
   const industries = [
-    { name: "Mining & Heavy Earthmovers", icon: Pickaxe, desc: "High-pressure multi-spiral hoses for excavators, dumpers, and rock breakers." },
-    { name: "Steel & Metallurgy", icon: Factory, desc: "Heat-resistant hoses and protective fire sleeves for furnaces and rolling mills." },
-    { name: "Civil & Infrastructure", icon: HardHat, desc: "Fast turnaround replacements for mobile cranes, backhoe loaders, and transit mixers." },
-    { name: "Power Plants & Utilities", icon: Zap, desc: "Precision high-reliability hydraulic lines for turbine valves and fuel handling." },
-    { name: "Agriculture & Transport", icon: Tractor, desc: "Durable assemblies for tractors, tipping trolleys, and transport trailers." }
+    {
+      name: "Aluminium Smelters & Power Plants",
+      icon: Zap,
+      desc: "Heat-shielded Pyro-Jacket assemblies, high-reliability turbine/potline fluid lines, and planned shutdown kits.",
+    },
+    {
+      name: "Steel Mills & Metallurgy",
+      icon: Factory,
+      desc: "Extreme-impulse 4SP/4SH spiral hoses and thermal fire sleeves built for rolling stands and continuous casters.",
+    },
+    {
+      name: "Mining & Heavy Earthmovers",
+      icon: Pickaxe,
+      desc: "OEM-spec lines for Tata Hitachi, Komatsu, CAT shovels, rock breakers, and heavy mining tippers.",
+    },
+    {
+      name: "Civil & EPC Infrastructure",
+      icon: HardHat,
+      desc: "Rapid turnaround replacements for mobile cranes, piling rigs, backhoe loaders, and transit mixers.",
+    },
+    {
+      name: "Cement, Crushers & Transport",
+      icon: Tractor,
+      desc: "Abrasion-guarded assemblies for stone crushers, wheel loaders, tipping trailers, and haulage fleets.",
+    },
   ];
 
   const quickSolutions = [
     {
       title: "Excavator & JCB Hose Blowout",
       desc: "Instant 15-minute while-you-wait replication in Rajgangpur or rapid van dispatch across Sundargarh.",
-      specs: "1SN / 2SN / 4SP rated up to 5,000 PSI",
-      img: "/Hose.webp"
+      specs: "1SN / 2SN / 4SP up to 5,800 PSI",
+      img: "/otherpic.webp",
     },
     {
-      title: "Hydraulic Cylinder Leaks & Overhauls",
-      desc: "Complete cylinder teardown, seal kit replacement, and pressure testing for industrial rams.",
-      specs: "OEM seal kits & polished chrome rods",
-      img: "/Machine.webp"
+      title: "Precision Crimping & Calibration",
+      desc: "High-tonnage radial crimping with digital micrometer checks, internal skiving, and clean flushing.",
+      specs: "±0.02 mm Crimp Tolerance",
+      img: "/Machine.webp",
     },
     {
-      title: "Heavy Multi-Spiral Hoses (4SP / 4SH)",
-      desc: "Engineered for extreme pulse shock in steel mills, continuous casters, and heavy mining shovels.",
-      specs: "Tested up to 6,000 PSI working pressure",
-      img: "/Machinery.webp"
+      title: "Multi-Spiral & Smelter Fire Lines",
+      desc: "4SP/4SH/R15 assemblies paired with silicone Pyro-Jacket fire sleeves for violent surge and heat zones.",
+      specs: "Rated up to 6,450 PSI (445 Bar)",
+      img: "/Hose.webp",
     },
     {
-      title: "BSP, JIC, ORFS & Metric Adaptors",
-      desc: "Over 500+ adapter, quick coupling, and flange variants ready on shelf for immediate fitment.",
-      specs: "SAE 3000 / 6000 PSI split flanges",
-      img: "/hosecomponent.webp"
-    }
+      title: "BSP, JIC, ORFS & SAE Flanges",
+      desc: "500+ precision adapter, swivel, quick-release coupling (QRC), and split-flange variants ready on shelf.",
+      specs: "SAE Code 61 / 62 & Metric DIN",
+      img: "/hosecomponent.webp",
+    },
   ];
 
   const coverageHubs = [
     {
-      name: "Rajgangpur (Headquarters & Shop)",
+      name: "Rajgangpur (HQ & Engineering Hub)",
       type: "Physical Workshop & Store",
-      highlight: "Main Facility",
-      desc: "Our primary retail store and heavy crimping workshop. Walk in with your hose sample for while-you-wait custom fabrication.",
-      badge: "Shop Located Here",
-      link: "/about"
+      desc: "Primary multi-spiral crimping workshop, skiving bay, and bulk fittings warehouse. Walk in for 15-minute precision assembly.",
+      badge: "Main Plant Hub",
+      link: "/about",
+    },
+    {
+      name: "Jharsuguda Industrial & Power Belt",
+      type: "Aluminium & Thermal Corridor",
+      desc: "Serving smelter potlines, captive power stations, and coal handling fleets across Jharsuguda and Belpahar.",
+      badge: "Direct Highway Link",
+      link: "/locations/jharsuguda",
+    },
+    {
+      name: "Rourkela & Kalunga Steel Corridor",
+      type: "30 km Industrial Range",
+      desc: "Supplying Kalunga Industrial Estate and Rourkela steel mills with 4SP/4SH spiral hoses and fire-sleeve assemblies.",
+      badge: "30-Min Dispatch",
+      link: "/locations/rourkela",
     },
     {
       name: "Sundargarh District",
-      type: "Full On-Site Coverage",
-      highlight: "24/7 Mobile Dispatch",
-      desc: "Covering Kansbahal, Kutra, Bargaon, and Sundargarh town with our rapid emergency service van and technician team.",
-      badge: "Full On-Site Service",
-      link: "/locations/sundargarh"
+      type: "Full Mobile Coverage",
+      desc: "24/7 emergency mobile dispatch covering Kansbahal, Kutra, Bargaon, and Sundargarh town with field technicians.",
+      badge: "24/7 Field Van",
+      link: "/locations/sundargarh",
     },
     {
-      name: "Rourkela & Kalunga",
-      type: "Regional Steel Hub (30 km)",
-      highlight: "High-Temperature Hoses",
-      desc: "Supplying Kalunga Industrial Estate and Rourkela steel mills with heavy 4SP/4SH spiral hoses and fire-sleeve protections.",
-      badge: "30-Min Fast Dispatch",
-      link: "/locations/rourkela"
-    },
-    {
-      name: "Jharsuguda Belt",
-      type: "Power & Aluminum Hub",
-      highlight: "Industrial Spares",
-      desc: "Serving Vedanta smelters, OPGC thermal power stations, and Belpahar coal handling machinery.",
-      badge: "Direct Highway Link",
-      link: "/locations/jharsuguda"
-    },
-    {
-      name: "Keonjhar & Barbil",
-      type: "Iron Ore Mining Corridor",
-      highlight: "Mining Excavator Lines",
-      desc: "Extreme-duty rock breaker and mining shovel hydraulic lines engineered for harsh abrasive terrain.",
+      name: "Keonjhar & Barbil Mining Belt",
+      type: "Iron Ore Corridor",
+      desc: "Extreme-duty rock breaker, hydraulic shovel, and crusher lines engineered for abrasive mining operations.",
       badge: "Mining Fleet Support",
-      link: "/locations/keonjhar"
-    }
+      link: "/locations/keonjhar",
+    },
   ];
 
   return (
@@ -187,187 +217,290 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* TRANSPARENCY NOTICE BAR (Prominent Physical Location & Service Range) */}
-      <div className="bg-gradient-to-r from-[#081C3A] via-[#0A2E6E] to-[#081C3A] text-white py-3 px-4 text-xs md:text-sm font-medium border-b border-[#FF6A00]/30 shadow-md">
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
-          <div className="flex items-center gap-2 justify-center">
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6A00] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF6A00]"></span>
-            </span>
-            <span>
-              <strong>Physical Workshop:</strong> Industrial Estate, Rajgangpur &bull; <strong>Service Coverage:</strong> Rapid 24/7 On-Site Repairs Across Entire Sundargarh District
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-xs font-bold text-gray-300">
-            <Link href="/about" className="text-[#FF6A00] hover:underline flex items-center gap-1">
-              About Us <ChevronRight size={12} />
-            </Link>
-            <a href="mailto:info@bharathydraulics.site" className="hover:text-white transition-colors flex items-center gap-1">
-              <Mail size={12} className="text-[#FF6A00]" /> info@bharathydraulics.site
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[92vh] w-full flex flex-col justify-center pt-24 pb-28 lg:pt-32 lg:pb-32 bg-[#081C3A] overflow-hidden">
-        {/* Ambient Glows */}
-        <div className="absolute top-1/4 -left-32 w-[600px] h-[600px] bg-[#FF6A00]/25 rounded-full blur-[140px] pointer-events-none mix-blend-screen animate-pulse-slow" />
-        <div className="absolute -bottom-32 -right-32 w-[800px] h-[800px] bg-[#0A2E6E]/60 rounded-full blur-[160px] pointer-events-none mix-blend-screen animate-pulse-slow" style={{animationDelay: '2s'}} />
-        
-        {/* Background Image with Layered Gradient */}
+      {/* 1. ENTERPRISE COMMAND-CENTER HERO */}
+      <section className="relative min-h-[92vh] w-full flex flex-col justify-between pt-28 pb-10 lg:pt-32 lg:pb-12 bg-[#061326] overflow-hidden border-b border-white/10">
+        {/* Background Image + Engineering Grid */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <motion.div style={{ y: heroY }} className="w-full h-[120%] -top-[10%] relative">
             <Image
               src="/hero.webp"
-              alt="Heavy duty industrial hydraulic hose and machinery repair workshop in Rajgangpur Sundargarh"
+              alt="Heavy duty industrial hydraulic engineering workshop in Rajgangpur Odisha"
               fill
               sizes="100vw"
-              quality={75}
-              className="object-cover object-center"
+              quality={85}
+              className="object-cover object-center opacity-100"
               priority
               fetchPriority="high"
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#081C3A]/95 via-[#081C3A]/85 to-[#081C3A]/40 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#081C3A] via-transparent to-[#081C3A]/60 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061326]/88 via-[#061326]/52 to-[#061326]/18 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061326]/95 via-transparent to-[#061326]/35 z-10" />
+          <div className="absolute inset-0 bg-engineering-grid z-10 pointer-events-none opacity-60" />
         </div>
 
-        <div className="container mx-auto px-6 relative z-20">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl">
-            
-            {/* Pill Tag */}
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-3 bg-white/10 border border-white/15 px-5 py-2 rounded-full mb-8 backdrop-blur-md shadow-2xl">
-              <span className="flex h-2.5 w-2.5 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6A00] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF6A00]"></span>
-              </span>
-              <span className="text-white font-semibold text-xs md:text-sm tracking-[0.15em] uppercase">
-                #1 Hydraulic Hose Repair in Rajgangpur & Sundargarh
-              </span>
+        {/* Subtle Ambient Lighting */}
+        <div className="absolute top-1/4 -left-32 w-[480px] h-[480px] bg-[#FF6A00]/12 rounded-full blur-[150px] pointer-events-none z-10" />
+        <div className="absolute bottom-0 right-0 w-[520px] h-[520px] bg-[#0A2E6E]/20 rounded-full blur-[160px] pointer-events-none z-10" />
+
+        <div className="container mx-auto px-6 relative z-20 my-auto py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* LEFT COLUMN: Value Proposition & Enterprise CTAs */}
+            <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="lg:col-span-7">
+              <motion.div
+                variants={fadeUp}
+                className="inline-flex items-center gap-2.5 bg-white/[0.06] border border-white/15 px-4 py-1.5 rounded-full mb-7 backdrop-blur-md"
+              >
+                <span className="flex h-2 w-2 relative">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6A00] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF6A00]" />
+                </span>
+                <span className="text-slate-200 font-mono font-semibold text-[11px] tracking-[0.14em] uppercase">
+                  Tier-1 Fluid Power Partner · Rajgangpur · Jharsuguda · Rourkela
+                </span>
+              </motion.div>
+
+              <motion.h1
+                variants={fadeUp}
+                className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-black leading-[1.04] tracking-tight mb-6 text-white"
+              >
+                PRECISION HYDRAULICS <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#FFA154] to-[#FF6A00]">
+                  ENGINEERED FOR ZERO DOWNTIME.
+                </span>
+              </motion.h1>
+
+              <motion.p
+                variants={fadeUp}
+                className="text-base sm:text-lg md:text-xl text-slate-300 mb-9 max-w-2xl leading-relaxed"
+              >
+                Custom multi-spiral hydraulic assemblies up to{" "}
+                <strong className="text-white">6,000+ PSI</strong>, thermal fire-sleeve protection, and{" "}
+                <strong className="text-white">24/7 plant breakdown engineering</strong>{" "}
+                supporting Odisha&apos;s aluminium smelters, steel mills, captive power plants, and mining fleets.
+              </motion.p>
+
+              {/* CTAs */}
+              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 mb-10">
+                <Magnetic strength={0.22} className="w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={() => openQuoteModal()}
+                    className="w-full sm:w-auto bg-[#FF6A00] hover:bg-[#e65f00] text-white px-7 py-4 rounded-xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 shadow-[0_0_30px_rgba(255,106,0,0.35)] active:scale-95 cursor-pointer"
+                  >
+                    <FileText size={17} />
+                    <span>Submit Enterprise RFQ</span>
+                    <ArrowUpRight size={16} />
+                  </button>
+                </Magnetic>
+
+                <Magnetic strength={0.22} className="w-full sm:w-auto">
+                  <a
+                    href="#hose-builder"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.history.pushState(null, "", "#hose-builder");
+                      scrollToHashTarget("#hose-builder");
+                    }}
+                    className="w-full sm:w-auto bg-white/10 hover:bg-white/15 border border-white/20 text-white px-7 py-4 rounded-xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 backdrop-blur-md active:scale-95 cursor-pointer"
+                  >
+                    <Sliders size={16} className="text-[#FF6A00]" />
+                    <span>Launch Spec Builder</span>
+                  </a>
+                </Magnetic>
+              </motion.div>
+
+              {/* Enterprise Metrics */}
+              <motion.div variants={fadeUp} className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-7 border-t border-white/10">
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black font-mono text-white">
+                    <AnimatedCounter from={0} to={6} />+
+                  </div>
+                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mt-1">
+                    Years Industrial
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black font-mono text-[#FF6A00]">
+                    <AnimatedCounter from={0} to={5000} />+
+                  </div>
+                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mt-1">
+                    Assemblies Crimped
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black font-mono text-white">
+                    ±0.02<span className="text-base text-[#FF6A00]">mm</span>
+                  </div>
+                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mt-1">
+                    Crimp Tolerance
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black font-mono text-emerald-400">24/7</div>
+                  <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mt-1">
+                    Plant Dispatch
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
 
-            {/* Headline */}
-            <motion.h1 
-              variants={fadeUp}
-              className="text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight mb-8 text-white"
+            {/* RIGHT COLUMN: Engineering & Telemetry HUD */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.15 }}
+              className="lg:col-span-5"
             >
-              KEEPING HEAVY <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6A00] via-[#FFA154] to-[#FF6A00] filter drop-shadow-[0_0_20px_rgba(255,106,0,0.35)]">
-                MACHINERY MOVING
-              </span>
-            </motion.h1>
+              <div className="glass-card-dark rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+                {/* HUD Header */}
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#FF6A00]/15 border border-[#FF6A00]/30 flex items-center justify-center text-[#FF6A00]">
+                      <Radio size={18} />
+                    </div>
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF6A00] font-bold block">
+                        Operational Telemetry
+                      </span>
+                      <div className="font-bold text-sm text-white">
+                        Rajgangpur Engineering Hub
+                      </div>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 font-mono text-[10px] font-bold text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    ACTIVE
+                  </span>
+                </div>
 
-            {/* Subtext with Location Clarity */}
-            <motion.p 
-              variants={fadeUp}
-              className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl font-light leading-relaxed"
-            >
-              With our fully equipped workshop in <strong>Rajgangpur</strong> and mobile emergency service vans dispatched across <strong>Sundargarh District</strong>, Bharat Hydraulics delivers high-pressure custom crimped hoses, OEM spares, and 24/7 on-site repair to stop costly breakdown downtime.
-            </motion.p>
+                {/* Spec Grid */}
+                <div className="grid grid-cols-2 gap-3 mb-5">
+                  <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
+                    <div className="font-mono text-[10px] text-slate-400 uppercase">Peak Working Rating</div>
+                    <div className="font-mono font-bold text-xl text-white mt-1 tabular-nums">6,000+ PSI</div>
+                    <div className="font-mono text-[10px] text-[#FF6A00]">420+ BAR · 4SP / 4SH / R15</div>
+                  </div>
+                  <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
+                    <div className="font-mono text-[10px] text-slate-400 uppercase">Workshop Turnaround</div>
+                    <div className="font-mono font-bold text-xl text-white mt-1 tabular-nums">10–15 MIN</div>
+                    <div className="font-mono text-[10px] text-emerald-400">While-You-Wait Precision</div>
+                  </div>
+                </div>
 
-            {/* CTA Buttons */}
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 mb-6 w-full">
-              <Magnetic strength={0.3} className="w-full sm:w-auto">
-                <button 
-                  type="button"
-                  onClick={() => openQuoteModal()}
-                  className="w-full sm:w-auto bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(255,106,0,0.4)] active:scale-95 text-center cursor-pointer"
-                >
-                  <FileText size={20} /> REQUEST A FAST QUOTE
-                </button>
-              </Magnetic>
-              <Magnetic strength={0.3} className="w-full sm:w-auto">
-                <a 
-                  href="mailto:info@bharathydraulics.site" 
-                  className="w-full sm:w-auto bg-[#0A2E6E] hover:bg-[#081C3A] text-white px-8 py-4 rounded-xl font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3 shadow-xl active:scale-95 text-center border border-white/20"
-                >
-                  <Mail size={20} className="text-[#FF6A00]" /> EMAIL OUR ENGINEERS
-                </a>
-              </Magnetic>
+                {/* Standards & Dispatch Corridors */}
+                <div className="space-y-2.5 text-xs font-mono border-t border-white/10 pt-4 mb-5">
+                  <div className="flex items-center justify-between text-slate-300">
+                    <span className="text-slate-400">Compliance Standards</span>
+                    <span className="text-white font-semibold">ISO 18752 · DIN · SAE 100R</span>
+                  </div>
+                  <div className="flex items-center justify-between text-slate-300">
+                    <span className="text-slate-400">Bore Stock Range</span>
+                    <span className="text-white font-semibold">1/4&quot; (DN06) → 2&quot; (DN50)</span>
+                  </div>
+                  <div className="flex items-center justify-between text-slate-300">
+                    <span className="text-slate-400">On-Shelf Terminations</span>
+                    <span className="text-white font-semibold">BSP · JIC · ORFS · SAE 61/62</span>
+                  </div>
+                  <div className="flex items-center justify-between text-slate-300">
+                    <span className="text-slate-400">Active Dispatch Belt</span>
+                    <span className="text-[#FF6A00] font-bold">RGP · JSG · RKL · KJR</span>
+                  </div>
+                </div>
+
+                {/* Bottom Action Strip */}
+                <div className="bg-white/[0.05] border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs text-slate-300">
+                    <ShieldCheck size={16} className="text-[#FF6A00] shrink-0" />
+                    <span>GST &amp; Corporate PO Ready</span>
+                  </div>
+                  <a
+                    href="mailto:info@bharathydraulics.site"
+                    className="font-mono text-[11px] font-bold text-white hover:text-[#FF6A00] transition-colors flex items-center gap-1 shrink-0"
+                  >
+                    <Mail size={12} className="text-[#FF6A00]" />
+                    <span>Direct Desk</span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
-            <motion.p variants={fadeUp} className="text-xs text-gray-300 font-medium mb-12 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse shrink-0"></span>
-              <span>Official Engineering Desk: <a href="mailto:info@bharathydraulics.site" className="text-white underline hover:text-[#FF6A00] font-semibold">info@bharathydraulics.site</a> &bull; Response within hours</span>
-            </motion.p>
+          </div>
+        </div>
 
-            {/* Live Stats Ticker */}
-            <motion.div variants={fadeUp} className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-8 border-t border-white/10">
-              <div className="bg-white/5 sm:bg-transparent p-3 sm:p-0 rounded-2xl border border-white/5 sm:border-0">
-                <div className="text-2xl sm:text-3xl font-black text-white"><AnimatedCounter from={0} to={6} />+</div>
-                <div className="text-xs text-gray-400 uppercase tracking-wider font-semibold mt-1">Years of Excellence</div>
+        {/* OEM COMPATIBILITY MARQUEE STRIP */}
+        <div className="relative z-20 border-t border-white/10 bg-black/25 backdrop-blur-sm py-3.5 mt-6 overflow-hidden">
+          <div className="container mx-auto px-6 flex items-center gap-6">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF6A00] shrink-0 hidden sm:inline-block">
+              OEM-Spec Assemblies Compatible With:
+            </span>
+            <div className="overflow-hidden flex-1 relative">
+              <div className="flex gap-10 whitespace-nowrap animate-marquee font-mono text-xs font-bold tracking-widest text-slate-400">
+                {[...OEM_BRANDS, ...OEM_BRANDS].map((brand, idx) => (
+                  <span key={idx} className="inline-flex items-center gap-3">
+                    <span className="w-1 h-1 rounded-full bg-[#FF6A00]" />
+                    <span>{brand}</span>
+                  </span>
+                ))}
               </div>
-              <div className="bg-white/5 sm:bg-transparent p-3 sm:p-0 rounded-2xl border border-white/5 sm:border-0">
-                <div className="text-2xl sm:text-3xl font-black text-[#FF6A00]"><AnimatedCounter from={0} to={5000} />+</div>
-                <div className="text-xs text-gray-400 uppercase tracking-wider font-semibold mt-1">Hoses Crimped</div>
-              </div>
-              <div className="bg-white/5 sm:bg-transparent p-3 sm:p-0 rounded-2xl border border-white/5 sm:border-0">
-                <div className="text-2xl sm:text-3xl font-black text-white"><AnimatedCounter from={0} to={1000} />+</div>
-                <div className="text-xs text-gray-400 uppercase tracking-wider font-semibold mt-1">Machinery Clients</div>
-              </div>
-              <div className="bg-white/5 sm:bg-transparent p-3 sm:p-0 rounded-2xl border border-white/5 sm:border-0">
-                <div className="text-2xl sm:text-3xl font-black text-[#FF6A00]">24/7</div>
-                <div className="text-xs text-gray-400 uppercase tracking-wider font-semibold mt-1">Sundargarh Dispatch</div>
-              </div>
-            </motion.div>
-
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2. OUR REGIONAL COVERAGE FOOTPRINT (Transparent Shop in Rajgangpur + Full Sundargarh Range) */}
-      <section className="py-20 bg-white border-b border-gray-100">
+      {/* 2. REGIONAL INDUSTRIAL CORRIDORS */}
+      <section className="py-20 bg-white border-b border-slate-200/70">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <span className="text-[#FF6A00] font-bold text-xs uppercase tracking-widest mb-2 block">Our Geographic Reach</span>
-            <h2 className="text-3xl md:text-5xl font-black text-[#081C3A] mb-4">
-              Rajgangpur Workshop & Sundargarh Coverage
+          <div className="max-w-3xl mb-14">
+            <span className="text-[#FF6A00] font-mono font-bold text-xs uppercase tracking-widest mb-2 block">
+              Strategic Odisha Footprint
+            </span>
+            <h2 className="text-3xl md:text-5xl font-black text-[#061326] mb-4">
+              Rajgangpur Hub &amp; Industrial Corridor Dispatch
             </h2>
-            <p className="text-gray-600 text-base md:text-lg">
-              We operate our full-scale hydraulic crimping and retail workshop right here in <strong>Rajgangpur</strong>, providing fast on-site dispatch and emergency repairs throughout <strong>Sundargarh district</strong> and neighboring industrial corridors.
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">
+              Anchored at our full-scale hydraulic engineering workshop in <strong>Rajgangpur</strong>, we support major smelting, power, steel, and mining corridors across western and northern Odisha.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {coverageHubs.map((hub, idx) => (
-              <div 
+              <div
                 key={idx}
-                className={`p-8 rounded-3xl border transition-all duration-300 relative flex flex-col justify-between group ${
-                  idx === 0 
-                    ? "bg-[#081C3A] text-white border-transparent shadow-xl" 
-                    : "bg-[#F8FAFC] text-[#081C3A] border-gray-100 hover:border-[#FF6A00]/40 hover:shadow-xl"
+                className={`p-7 rounded-3xl border transition-all duration-300 relative flex flex-col justify-between group ${
+                  idx === 0
+                    ? "bg-[#061326] text-white border-transparent shadow-2xl"
+                    : "bg-slate-50 text-[#061326] border-slate-200/80 hover:border-[#FF6A00]/50 hover:bg-white hover:shadow-xl"
                 }`}
               >
                 <div>
-                  <div className="flex justify-between items-start mb-4">
-                    <span className={`text-xs font-bold px-3 py-1 rounded-full ${
-                      idx === 0 ? "bg-[#FF6A00] text-white" : "bg-[#0A2E6E]/10 text-[#0A2E6E]"
-                    }`}>
+                  <div className="flex justify-between items-start gap-2 mb-5">
+                    <span
+                      className={`font-mono text-[11px] font-bold px-3 py-1 rounded-full ${
+                        idx === 0 ? "bg-[#FF6A00] text-white" : "bg-[#0A2E6E]/10 text-[#0A2E6E]"
+                      }`}
+                    >
                       {hub.badge}
                     </span>
-                    <span className={`text-xs font-semibold ${idx === 0 ? "text-gray-300" : "text-gray-400"}`}>
+                    <span className={`font-mono text-[11px] ${idx === 0 ? "text-slate-400" : "text-slate-500"}`}>
                       {hub.type}
                     </span>
                   </div>
-                  <h3 className={`text-2xl font-black mb-3 ${idx === 0 ? "text-white" : "text-[#081C3A]"}`}>
+                  <h3 className={`text-xl font-black mb-2.5 ${idx === 0 ? "text-white" : "text-[#061326]"}`}>
                     {hub.name}
                   </h3>
-                  <p className={`text-sm leading-relaxed mb-6 ${idx === 0 ? "text-gray-300" : "text-gray-600"}`}>
+                  <p className={`text-sm leading-relaxed mb-6 ${idx === 0 ? "text-slate-300" : "text-slate-600"}`}>
                     {hub.desc}
                   </p>
                 </div>
 
-                <Link 
-                  href={hub.link} 
-                  aria-label={`View details and services for ${hub.name}`}
-                  className={`text-sm font-bold inline-flex items-center gap-2 group-hover:translate-x-1 transition-transform ${
+                <Link
+                  href={hub.link}
+                  aria-label={`View capabilities for ${hub.name}`}
+                  className={`font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 group-hover:translate-x-1 transition-transform ${
                     idx === 0 ? "text-[#FF6A00]" : "text-[#0A2E6E]"
                   }`}
                 >
-                  <span>View Details &amp; Services</span>
-                  <span className="sr-only"> for {hub.name}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <span>Explore Corridor Coverage</span>
+                  <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
             ))}
@@ -375,213 +508,115 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2.5 IN-STOCK READY INVENTORY: R1, R2, SPIRAL & EVERY FITTING SIZE */}
-      <section id="products" className="py-24 bg-white border-b border-gray-100 scroll-mt-24">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <span className="text-[#FF6A00] font-bold text-xs uppercase tracking-widest mb-2 block">Extensive Workshop Inventory</span>
-            <h2 className="text-3xl md:text-5xl font-black text-[#081C3A] mb-4">
-              In-Stock: R1, R2, Spiral Hoses & Fittings in Every Size
-            </h2>
-            <p className="text-gray-600 text-base md:text-lg">
-              Never wait days for parts to arrive from out of state. At our <strong>Rajgangpur workshop</strong>, we maintain a vast, ready-to-crimp inventory of 1-wire, 2-wire, and 4-spiral heavy hoses with matching fittings across every standard diameter.
-            </p>
-          </div>
+      {/* 3. VISUAL PRODUCT STORYTELLING & INVENTORY */}
+      <ProductShowcase />
 
-          {/* Hose Types Cards: R1, R2, Spiral */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            
-            {/* R1 Hose Card */}
-            <div className="bg-[#F8FAFC] rounded-3xl p-8 border border-gray-100 hover:border-[#FF6A00]/40 hover:shadow-xl transition-all duration-300 relative group">
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-[#0A2E6E]/10 text-[#0A2E6E] tracking-wider">
-                  Single Wire Braid
+      {/* 4. INTERACTIVE HYDRAULIC ASSEMBLY SPEC BUILDER */}
+      <HoseConfigurator />
+
+      {/* 4.5 FREE WEBSITE FEATURE SHOWCASE: DEDICATED HYDRAULIC PSI MEASUREMENT SUITE */}
+      <section className="py-16 bg-gradient-to-r from-[#061326] via-[#0A2E6E] to-[#061326] text-white border-b border-white/10 relative overflow-hidden">
+        <div className="absolute inset-0 bg-engineering-grid opacity-50 pointer-events-none" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="bg-white/[0.05] backdrop-blur-xl border border-white/15 rounded-3xl p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-2xl">
+            <div className="max-w-3xl space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+                <Gauge size={14} />
+                <span>Free Website Feature · No Sign-Up Required</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+                Dedicated Hydraulic <span className="text-[#FF6A00]">PSI Measurement</span>{" "}
+                &amp; Force Calculator
+              </h2>
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Built free for plant maintenance engineers, shift supervisors, and fleet mechanics: convert <strong>PSI ↔ BAR ↔ MPa ↔ kg/cm²</strong>, measure cylinder tonnage &amp; required operating PSI, size hose bores by pump LPM, and verify 4:1 burst safety ratings.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1 font-mono text-xs text-slate-200">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#FF6A00]" /> Multi-Unit Converter
                 </span>
-                <span className="text-xs font-bold text-gray-500">1SN / SAE 100 R1AT</span>
-              </div>
-              <h3 className="text-2xl font-black text-[#081C3A] mb-2">R1 Hydraulic Hoses</h3>
-              <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                High-flexibility, medium-pressure hydraulic lines designed for return lines, steering systems, tractor attachments, and light earthmoving machinery.
-              </p>
-              <div className="pt-4 border-t border-gray-200/80 space-y-2 text-xs font-semibold text-gray-700">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Working Pressure:</span>
-                  <span className="text-[#081C3A]">Up to 3,250 PSI (225 Bar)</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Sizes in Stock:</span>
-                  <span className="text-[#FF6A00] font-bold">1/4&quot; to 1-1/2&quot;</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Best For:</span>
-                  <span className="text-[#081C3A]">Tractors, Tippers &amp; Return Lines</span>
-                </div>
-              </div>
-            </div>
-
-            {/* R2 Hose Card */}
-            <div className="bg-[#081C3A] rounded-3xl p-8 border border-white/10 text-white shadow-2xl relative group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6A00]/20 rounded-bl-full pointer-events-none" />
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-[#FF6A00] text-white tracking-wider">
-                  Double Wire Braid
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#FF6A00]" /> Cylinder Tons ↔ PSI
                 </span>
-                <span className="text-xs font-bold text-gray-300">2SN / SAE 100 R2AT</span>
-              </div>
-              <h3 className="text-2xl font-black text-white mb-2">R2 Hydraulic Hoses</h3>
-              <p className="text-gray-300 text-sm leading-relaxed mb-6">
-                The rugged industrial workhorse. Heavy double high-tensile steel wire braids built to absorb intense continuous hydraulic pressure in demanding machinery.
-              </p>
-              <div className="pt-4 border-t border-white/15 space-y-2 text-xs font-semibold text-gray-200">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Working Pressure:</span>
-                  <span className="text-white">Up to 5,800 PSI (400 Bar)</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Sizes in Stock:</span>
-                  <span className="text-[#FF6A00] font-bold">1/4&quot;, 3/8&quot;, 1/2&quot;, 3/4&quot;, 1&quot;, 1-1/4&quot;+</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Best For:</span>
-                  <span className="text-white">JCB 3DX, Loaders &amp; Cranes</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Multi-Spiral Hose Card */}
-            <div className="bg-[#F8FAFC] rounded-3xl p-8 border border-gray-100 hover:border-[#FF6A00]/40 hover:shadow-xl transition-all duration-300 relative group">
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-red-100 text-red-700 tracking-wider">
-                  4-Wire &amp; 6-Wire Spiral
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#FF6A00]" /> Pump LPM Bore Sizer
                 </span>
-                <span className="text-xs font-bold text-gray-500">4SP / 4SH / R12 / R15</span>
-              </div>
-              <h3 className="text-2xl font-black text-[#081C3A] mb-2">Multi-Spiral Hoses</h3>
-              <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                Ultra-high-pressure severe duty lines engineered for violent pressure surges, rock breakers, high-tonnage mining shovels, and steel mill presses.
-              </p>
-              <div className="pt-4 border-t border-gray-200/80 space-y-2 text-xs font-semibold text-gray-700">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Working Pressure:</span>
-                  <span className="text-[#081C3A]">Up to 6,000+ PSI (420 Bar)</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Sizes in Stock:</span>
-                  <span className="text-[#FF6A00] font-bold">3/8&quot;, 1/2&quot;, 3/4&quot;, 1&quot;, 1-1/4&quot;, 1-1/2&quot;, 2&quot;</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Best For:</span>
-                  <span className="text-[#081C3A]">Excavators, Breakers &amp; Steel Mills</span>
-                </div>
               </div>
             </div>
 
-          </div>
-
-          {/* SIZES IN STOCK INTERACTIVE GRID */}
-          <div className="bg-[#081C3A] rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl">
-            <div className="max-w-3xl mb-8">
-              <span className="text-[#FF6A00] font-bold text-xs uppercase tracking-widest mb-1 block">Full Size Coverage</span>
-              <h3 className="text-2xl md:text-3xl font-black">All Standard &amp; Heavy Metric Diameters Ready in Stock</h3>
-              <p className="text-gray-300 text-sm mt-2">
-                We stock matching hose and end fittings across all fractional and metric dash sizes for instant while-you-wait crimping:
-              </p>
-            </div>
-
-            {/* Grid of sizes */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3 text-center mb-10">
-              {[
-                { size: "1/4\"", dn: "DN06", desc: "Pilot / Gauges" },
-                { size: "3/8\"", dn: "DN10", desc: "Steering / Valve" },
-                { size: "1/2\"", dn: "DN12", desc: "JCB Boom & Arm" },
-                { size: "5/8\"", dn: "DN16", desc: "High Flow Aux" },
-                { size: "3/4\"", dn: "DN20", desc: "Excavator Main" },
-                { size: "1\"", dn: "DN25", desc: "Heavy Return/Feed" },
-                { size: "1-1/4\"", dn: "DN32", desc: "High Volume Line" },
-                { size: "1-1/2\" - 2\"", dn: "DN38-50", desc: "Suction & Dumpers" }
-              ].map((item, i) => (
-                <div key={i} className="bg-white/10 border border-white/10 rounded-2xl p-4 backdrop-blur-sm hover:bg-[#FF6A00] hover:border-[#FF6A00] transition-colors group">
-                  <div className="text-2xl font-black text-white group-hover:scale-105 transition-transform">{item.size}</div>
-                  <div className="text-xs font-bold text-[#FF6A00] group-hover:text-white transition-colors">{item.dn}</div>
-                  <div className="text-[10px] text-gray-300 mt-1 leading-tight group-hover:text-white/90">{item.desc}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* Fitting Standards Bar */}
-            <div className="pt-8 border-t border-white/15 flex flex-col lg:flex-row items-center justify-between gap-6 text-sm">
-              <div className="flex flex-wrap gap-3 items-center justify-center lg:justify-start">
-                <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Matching Fittings In Stock:</span>
-                <span className="bg-white/10 px-3 py-1.5 rounded-lg font-semibold text-xs text-white">BSP (60&deg; Cone)</span>
-                <span className="bg-white/10 px-3 py-1.5 rounded-lg font-semibold text-xs text-white">JIC (37&deg; Flare)</span>
-                <span className="bg-white/10 px-3 py-1.5 rounded-lg font-semibold text-xs text-white">Metric DIN (DKOL / DKOS)</span>
-                <span className="bg-white/10 px-3 py-1.5 rounded-lg font-semibold text-xs text-white">ORFS (O-Ring Face Seal)</span>
-                <span className="bg-white/10 px-3 py-1.5 rounded-lg font-semibold text-xs text-white">SAE Code 61 / 62 Flanges</span>
-                <span className="bg-white/10 px-3 py-1.5 rounded-lg font-semibold text-xs text-white">Quick Release Couplings (QRC)</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => openQuoteModal("Check Specific Size Availability")}
-                className="w-full lg:w-auto bg-[#FF6A00] hover:bg-[#e65f00] text-white px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 text-center cursor-pointer"
+            <div className="w-full lg:w-auto shrink-0 flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/psi-calculator"
+                className="min-h-[48px] bg-[#FF6A00] hover:bg-[#e65f00] text-white px-7 py-3.5 rounded-xl font-mono font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#FF6A00]/25 transition-all flex items-center justify-center gap-2.5"
               >
-                <CheckCircle2 size={14} /> Check Specific Size Availability
-              </button>
+                <Gauge size={17} />
+                <span>Open Free PSI Calculator</span>
+                <ArrowRight size={15} />
+              </Link>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* 3. COMMON BREAKDOWN PROBLEMS & SOLUTIONS */}
-      <section className="py-24 bg-[#F8FAFC]">
+      {/* 5. ENTERPRISE PLANT & FLEET READINESS (BH-TAG, QA PROTOCOL, FAILURE DIAGNOSTICS) */}
+      <EnterpriseAdvantage />
+
+      {/* 6. BREAKDOWN & PLANT SOLUTIONS */}
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row justify-between items-end mb-16 gap-6">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-14 gap-6">
             <div className="max-w-2xl">
-              <span className="text-[#FF6A00] font-bold text-xs uppercase tracking-widest mb-2 block">Emergency Problem Solver</span>
-              <h2 className="text-3xl md:text-5xl font-black text-[#081C3A] mb-4">
-                What Hydraulic Problem Needs Fixing?
+              <span className="text-[#FF6A00] font-mono font-bold text-xs uppercase tracking-widest mb-2 block">
+                Rapid Field &amp; Shop Turnaround
+              </span>
+              <h2 className="text-3xl md:text-5xl font-black text-[#061326] mb-3">
+                Emergency &amp; Plant Fluid Power Solutions
               </h2>
-              <p className="text-gray-600 text-lg">
-                Whether you suffered a blown line on an excavator or need a complete cylinder rebuild, we have the machinery and parts ready to resolve it immediately.
+              <p className="text-slate-600 text-lg">
+                From urgent blown excavator lines to heat-shielded steel-mill assemblies, we engineer immediate replacements built to last.
               </p>
             </div>
-            <Link 
+            <Link
               href="/services/hydraulic-hose-repair"
-              className="bg-[#0A2E6E] hover:bg-[#081C3A] text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2 shrink-0"
+              className="bg-[#061326] hover:bg-[#0A2E6E] text-white px-6 py-3.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center gap-2 shrink-0"
             >
-              All Services & Capabilities <ArrowRight size={16} />
+              <span>Full Capabilities Directory</span>
+              <ArrowRight size={15} />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {quickSolutions.map((item, i) => (
-              <div 
-                key={i} 
-                className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-2xl hover:border-[#FF6A00]/40 transition-all duration-300 flex flex-col justify-between group"
+              <div
+                key={i}
+                className="bg-slate-50 rounded-3xl p-5 border border-slate-200/80 hover:bg-white hover:shadow-2xl hover:border-[#FF6A00]/40 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="h-44 rounded-2xl overflow-hidden relative mb-6 border border-gray-100">
+                  <div className="h-44 rounded-2xl overflow-hidden relative mb-5 border border-slate-200 bg-[#061326]">
                     <Image
                       src={item.img}
                       alt={item.title}
                       fill
                       quality={75}
-                      loading="lazy"
+                      loading="eager"
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 25vw"
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <span className="text-xs font-bold text-[#FF6A00] uppercase tracking-wider block mb-1">{item.specs}</span>
-                  <h3 className="text-xl font-bold text-[#081C3A] mb-2">{item.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-6">{item.desc}</p>
+                  <span className="font-mono text-[11px] font-bold text-[#FF6A00] uppercase tracking-wider block mb-1.5">
+                    {item.specs}
+                  </span>
+                  <h3 className="text-lg font-black text-[#061326] mb-2">{item.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed mb-5">{item.desc}</p>
                 </div>
 
-                <button 
+                <button
                   type="button"
-                  onClick={() => openQuoteModal(`Emergency Problem Fix: ${item.title}`)}
-                  className="w-full bg-gray-50 hover:bg-[#FF6A00] text-[#081C3A] hover:text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  onClick={() => openQuoteModal("Emergency On-Site Breakdown Dispatch", `Inquiry: ${item.title}`)}
+                  className="w-full bg-white border border-slate-200 hover:bg-[#FF6A00] hover:border-[#FF6A00] text-[#061326] hover:text-white py-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <ArrowRight size={14} /> Request Immediate Fix
+                  <span>Request Dispatch / Quote</span>
+                  <ArrowRight size={13} />
                 </button>
               </div>
             ))}
@@ -589,42 +624,65 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. HORIZONTAL GALLERY SHOWCASE */}
+      {/* 7. HORIZONTAL WORKSHOP SHOWCASE */}
       <HorizontalGallery />
 
-      {/* 6. INDUSTRIES WE SERVE */}
-      <section className="py-24 bg-[#081C3A] text-white relative overflow-hidden">
+      {/* 8. INDUSTRIES SERVED */}
+      <section className="py-24 bg-[#061326] text-white relative overflow-hidden border-t border-white/10">
+        <div className="absolute inset-0 bg-engineering-grid opacity-50 pointer-events-none" />
         <div className="container mx-auto px-6 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-[#FF6A00] font-bold text-xs uppercase tracking-widest mb-2 block">Heavy Industry Coverage</span>
+          <div className="max-w-2xl mb-14">
+            <span className="text-[#FF6A00] font-mono font-bold text-xs uppercase tracking-widest mb-2 block">
+              Sector Expertise
+            </span>
             <h2 className="text-3xl md:text-5xl font-black tracking-tight">
-              Powering Sundargarh’s Industrial Core
+              Powering Odisha&apos;s Heavy Industrial Core
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {industries.map((ind, i) => (
-              <div 
-                key={i} 
-                className="bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 hover:border-[#FF6A00]/40 transition-all duration-300 group"
+              <div
+                key={i}
+                className="bg-white/[0.04] border border-white/10 p-8 rounded-3xl hover:bg-white/[0.08] hover:border-[#FF6A00]/40 transition-all duration-300 group"
               >
-                <div className="w-14 h-14 rounded-2xl bg-[#FF6A00]/15 text-[#FF6A00] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  <ind.icon size={28} />
+                <div className="w-12 h-12 rounded-2xl bg-[#FF6A00]/15 border border-[#FF6A00]/30 text-[#FF6A00] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <ind.icon size={24} />
                 </div>
-                <h3 className="text-xl font-bold mb-3 group-hover:text-[#FF6A00] transition-colors">{ind.name}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{ind.desc}</p>
+                <h3 className="text-xl font-bold mb-2.5 group-hover:text-[#FF6A00] transition-colors">{ind.name}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{ind.desc}</p>
               </div>
             ))}
+
+            <div className="bg-gradient-to-br from-[#FF6A00] to-[#e65f00] p-8 rounded-3xl flex flex-col justify-between shadow-xl">
+              <div>
+                <Layers size={28} className="text-white mb-5" />
+                <h3 className="text-2xl font-black text-white mb-2">Custom Plant Requirements?</h3>
+                <p className="text-white/90 text-sm leading-relaxed">
+                  Share your BOM, machine manual, or plant shutdown schedule for priority stocking and pricing.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => openQuoteModal("Plant AMC / Consignment Stock & Shutdown Kits")}
+                className="mt-6 bg-[#061326] text-white py-3.5 px-5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-white hover:text-[#061326] transition-colors cursor-pointer"
+              >
+                <span>Submit BOM / Inquiry</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. FAQ SECTION */}
+      {/* 9. FAQ SECTION */}
       <section className="py-24 bg-white" id="faq">
         <div className="container mx-auto px-6 max-w-4xl">
-          <div className="text-center mb-16">
-            <span className="text-[#FF6A00] font-bold text-xs uppercase tracking-widest mb-2 block">Got Questions?</span>
-            <h2 className="text-3xl md:text-5xl font-black text-[#081C3A]">Frequently Asked Questions</h2>
+          <div className="text-center mb-14">
+            <span className="text-[#FF6A00] font-mono font-bold text-xs uppercase tracking-widest mb-2 block">
+              Procurement &amp; Technical FAQ
+            </span>
+            <h2 className="text-3xl md:text-5xl font-black text-[#061326]">Frequently Asked Questions</h2>
           </div>
 
           <div className="space-y-4">
@@ -632,18 +690,28 @@ export default function Home() {
               <div
                 key={i}
                 className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
-                  openFaqIndex === i ? 'border-[#0A2E6E] shadow-xl shadow-blue-900/5 bg-white' : 'border-gray-100 hover:border-gray-200 bg-gray-50/50'
+                  openFaqIndex === i
+                    ? "border-[#061326] shadow-xl shadow-slate-900/5 bg-white"
+                    : "border-slate-200 hover:border-slate-300 bg-slate-50/70"
                 }`}
               >
                 <button
                   onClick={() => setOpenFaqIndex(openFaqIndex === i ? null : i)}
-                  className="w-full flex items-center justify-between p-6 md:p-8 text-left bg-transparent outline-none group"
+                  className="w-full flex items-center justify-between p-6 text-left bg-transparent outline-none group cursor-pointer"
                 >
-                  <span className={`font-bold text-lg pr-6 transition-colors duration-300 ${openFaqIndex === i ? 'text-[#FF6A00]' : 'text-[#081C3A] group-hover:text-[#0A2E6E]'}`}>
+                  <span
+                    className={`font-bold text-base sm:text-lg pr-6 transition-colors ${
+                      openFaqIndex === i ? "text-[#FF6A00]" : "text-[#061326] group-hover:text-[#0A2E6E]"
+                    }`}
+                  >
                     {faq.q}
                   </span>
-                  <div className={`shrink-0 p-2 rounded-full transition-all duration-300 ${openFaqIndex === i ? 'bg-[#0A2E6E] text-white rotate-180' : 'bg-white text-gray-400 shadow-sm'}`}>
-                    {openFaqIndex === i ? <Minus size={18} strokeWidth={2.5} /> : <Plus size={18} strokeWidth={2.5} />}
+                  <div
+                    className={`shrink-0 p-2 rounded-full transition-all duration-300 ${
+                      openFaqIndex === i ? "bg-[#061326] text-white rotate-180" : "bg-white text-slate-400 shadow-xs"
+                    }`}
+                  >
+                    {openFaqIndex === i ? <Minus size={16} strokeWidth={2.5} /> : <Plus size={16} strokeWidth={2.5} />}
                   </div>
                 </button>
 
@@ -653,9 +721,9 @@ export default function Home() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
                     >
-                      <div className="p-6 md:p-8 pt-0 text-gray-600 leading-relaxed text-base border-t border-gray-50 mt-2">
+                      <div className="px-6 pb-6 text-slate-600 leading-relaxed text-sm sm:text-base border-t border-slate-100 pt-4">
                         {faq.a}
                       </div>
                     </motion.div>
@@ -667,20 +735,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. VISIT OUR WORKSHOP & MAP */}
-      <section className="py-20 bg-[#F8FAFC]">
+      {/* 10. FACILITY LOCATION & MAP */}
+      <section className="py-20 bg-slate-50 border-t border-slate-200/70">
         <div className="container mx-auto px-6">
-          <div className="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-gray-100 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-            
-            <div className="lg:col-span-2 h-[420px] rounded-2xl overflow-hidden relative border border-gray-100">
-              <iframe 
+          <div className="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-slate-200 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <div className="lg:col-span-2 h-[400px] rounded-2xl overflow-hidden relative border border-slate-200">
+              <iframe
                 title="Bharat Hydraulics Workshop Rajgangpur Location"
-                src="https://maps.google.com/maps?q=Bharat+Hydraulics,+Rajgangpur,+Odisha&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen={true} 
-                loading="lazy" 
+                src="https://maps.google.com/maps?q=Bharat+Hydraulics,+Rajgangpur,+Odisha&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={true}
+                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0"
               />
@@ -688,21 +755,23 @@ export default function Home() {
 
             <div className="space-y-6">
               <div>
-                <span className="text-xs font-bold text-[#FF6A00] uppercase tracking-wider block mb-1">Our Facility</span>
-                <h2 className="text-2xl font-black text-[#081C3A]">Bharat Hydraulics Workshop</h2>
-                <p className="text-gray-600 mt-2 text-sm leading-relaxed">
+                <span className="font-mono text-xs font-bold text-[#FF6A00] uppercase tracking-wider block mb-1">
+                  Engineering Hub
+                </span>
+                <h2 className="text-2xl font-black text-[#061326]">Bharat Hydraulics Workshop</h2>
+                <p className="text-slate-600 mt-2 text-sm leading-relaxed">
                   Industrial Estate, Rajgangpur<br />
-                  Sundargarh District, Odisha - 770017
+                  Sundargarh District, Odisha – 770017
                 </p>
               </div>
 
-              <div className="space-y-2 text-sm text-gray-700 pt-2 border-t border-gray-100">
-                <div className="flex items-center gap-2">
-                  <Clock size={16} className="text-[#FF6A00]" />
-                  <span>Workshop Open: Mon – Sat (8:30 AM – 7:00 PM)</span>
+              <div className="space-y-2.5 text-sm text-slate-700 pt-4 border-t border-slate-100 font-mono">
+                <div className="flex items-center gap-2 text-xs">
+                  <Clock size={15} className="text-[#FF6A00]" />
+                  <span>Mon – Sat: 8:30 AM – 7:00 PM</span>
                 </div>
-                <div className="flex items-center gap-2 font-bold text-[#081C3A]">
-                  <Mail size={16} className="text-[#FF6A00]" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#061326]">
+                  <Mail size={15} className="text-[#FF6A00]" />
                   <a href="mailto:info@bharathydraulics.site" className="hover:text-[#FF6A00] transition-colors">
                     info@bharathydraulics.site
                   </a>
@@ -713,44 +782,43 @@ export default function Home() {
                 href="https://maps.app.goo.gl/Z4Smp3f7pkFaxUY98?g_st=aw"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#FF6A00] hover:bg-[#e65f00] text-white py-4 rounded-xl font-bold text-center block transition-all shadow-lg shadow-[#FF6A00]/25"
+                className="w-full bg-[#061326] hover:bg-[#FF6A00] text-white py-3.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-md"
               >
-                Get Directions to Rajgangpur Shop
+                Open Facility in Google Maps →
               </a>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* 9. BOTTOM ACTION BANNER */}
+      {/* 11. ENTERPRISE CLOSING BANNER */}
       <section className="py-20 bg-gradient-to-r from-[#FF6A00] to-[#FF8C33] text-white">
         <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-5xl font-black mb-4">Immediate Hydraulic Breakdown in Sundargarh?</h2>
-          <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
-            Our rapid response technicians and mobile equipment are on standby to minimize your downtime.
+          <span className="font-mono text-xs font-bold uppercase tracking-widest bg-black/15 px-4 py-1.5 rounded-full inline-block mb-4">
+            24/7 Industrial Breakdown &amp; RFQ Desk
+          </span>
+          <h2 className="text-3xl md:text-5xl font-black mb-4">
+            Ready to Eliminate Hydraulic Downtime?
+          </h2>
+          <p className="text-white/95 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+            Submit your hose specifications, shutdown BOM, or emergency site location for rapid dispatch across Odisha.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-5 mb-8">
-            <button 
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="bg-[#081C3A] hover:bg-[#06152B] text-white px-10 py-5 rounded-xl font-bold text-lg transition-all shadow-[0_10px_30px_rgba(8,28,58,0.35)] hover:shadow-[0_15px_40px_rgba(8,28,58,0.5)] flex items-center justify-center gap-3 cursor-pointer active:scale-95"
+              className="bg-[#061326] hover:bg-black text-white px-9 py-4 rounded-xl font-mono font-bold text-sm uppercase tracking-wider transition-all shadow-xl flex items-center justify-center gap-2.5 cursor-pointer active:scale-95"
             >
-              <FileText size={20} className="text-[#FF6A00]" />
-              <span>Raise a Quote or Query</span>
+              <FileText size={18} className="text-[#FF6A00]" />
+              <span>Submit Enterprise RFQ</span>
             </button>
-            <a 
-              href="mailto:info@bharathydraulics.site?subject=Emergency%20Hydraulic%20Assistance%20Sundargarh"
-              className="bg-white hover:bg-gray-100 text-[#081C3A] px-10 py-5 rounded-xl font-bold text-lg transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-3 active:scale-95"
+            <a
+              href="mailto:info@bharathydraulics.site?subject=Enterprise%20Hydraulic%20RFQ%20-%20Bharat%20Hydraulics"
+              className="bg-white hover:bg-slate-100 text-[#061326] px-9 py-4 rounded-xl font-mono font-bold text-sm uppercase tracking-wider transition-all shadow-xl flex items-center justify-center gap-2.5 active:scale-95"
             >
-              <Mail size={20} className="text-[#0A2E6E]" />
-              <span>Email Technical Support</span>
+              <Mail size={18} className="text-[#0A2E6E]" />
+              <span>Email Engineering Desk</span>
             </a>
-          </div>
-          <div className="inline-flex items-center gap-2 bg-black/15 backdrop-blur-sm px-6 py-2.5 rounded-full text-xs font-semibold text-white/95 border border-white/10">
-            <span>Direct Inquiries:</span>
-            <a href="mailto:info@bharathydraulics.site" className="underline hover:text-white font-bold transition-colors">info@bharathydraulics.site</a>
-            <span>&bull; Rapid Response Across Sundargarh &amp; Odisha</span>
           </div>
         </div>
       </section>
